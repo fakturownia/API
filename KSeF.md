@@ -747,7 +747,7 @@ Klient może mieć zapisaną domyślną rolę odbiorcy — pole `recipient_role`
 
 Przy edycji faktury i podmianie klienta odbiorcy rola przechodzi z nowego klienta. Jeżeli nowy klient nie ma zapisanej roli, role `JST – odbiorca` i `Członek GV – odbiorca` zmieniają się na `Odbiorca` (bez aktywnego KSeF na koncie — na pustą rolę), a pozostałe role zostają bez zmian.
 
-Kierunek odwrotny (pierwsze nadanie): gdy na fakturze przychodowej odbiorca dostanie rolę `JST – odbiorca` albo `Członek GV – odbiorca`, a karta klienta nie ma jeszcze roli, rola zapisuje się na kartę. Faktura nie zmienia ani nie czyści roli, która jest już zapisana na karcie.
+Kierunek odwrotny (pierwsze nadanie): gdy na fakturze przychodowej odbiorca dostanie rolę `JST – odbiorca` albo `Członek GV – odbiorca`, a karta klienta nie ma jeszcze roli, rola zapisuje się na kartę. Faktura nie zmienia ani nie czyści roli, która jest już zapisana na karcie. Kopia faktury (`copy_invoice_from`, faktury cykliczne, korekty) zachowuje rolę odbiorcy, ale nie zapisuje jej na kartę klienta.
 
 > **Rola odbiorcy nie podlega korekcie.** Po wysyłce faktury do KSeF zmiany roli nie da się poprawić — sprawdź rolę przed wysyłką.
 
