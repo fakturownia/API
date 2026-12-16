@@ -3008,8 +3008,8 @@ curl https://YOUR_DOMAIN.fakturownia.pl/departments/100.json
         -X PUT
         -H 'Accept: application/json'
         -H 'Content-Type: application/json'
+        -H 'Authorization: Bearer API_TOKEN'
         -d '{
-        "api_token": "API_TOKEN",
         "department": {
           "bdo_no": "000012345",
           "krs_no": "0000123456",
@@ -3019,7 +3019,7 @@ curl https://YOUR_DOMAIN.fakturownia.pl/departments/100.json
 
 - `bdo_no` - numer BDO (9 cyfr), `krs_no` - numer KRS (10 cyfr), `regon_no` - numer REGON (9 lub 14 cyfr). Zły format zwraca błąd 422 w polu `bdo_no` / `krs_no` / `regon_no`.
 - W odpowiedzi (`GET /departments/ID.json`) numery KRS i REGON są w obiekcie `additional_fields`, np. `"additional_fields": {"krs_no": "0000123456", "regon_no": "123456785"}`.
-- Numery rejestrowe należą do firmy (NIP), a nie do działu: zapis numeru w jednym dziale zmienia go także we wszystkich działach o tym samym NIP, które miały inną wartość. Odpowiedź API nie informuje o tej zmianie.
+- Numery rejestrowe należą do firmy (NIP), a nie do działu: zapis numeru w jednym dziale zmienia go także w tych działach o tym samym NIP, które miały wpisaną inną wartość. Dział z pustym polem zostaje pusty - numer nie jest do niego dopisywany. Odpowiedź API nie informuje o tej zmianie.
 - 14-cyfrowy REGON jednostki lokalnej (oddziału) zachowuje przy tej zmianie swoje 5 ostatnich cyfr - zmienia się tylko 9-cyfrowa część wspólna z REGON-em firmy.
 - Jeśli ten sam numer ma już dział z innym NIP, zapis zostanie odrzucony z kodem 422 i błędem w polu `base`, np. `{"code":"error","message":{"base":["Na koncie znajduje się inny dział z tym samym numerem KRS i innym numerem NIP - popraw NIP lub KRS"]}}`.
 - Faktura wystawiona do istniejącego działu z parametrem `"should_update_department": "1"` zapisuje w dziale podane `seller_bdo_no` / `seller_krs_no` / `seller_regon_no` (z propagacją jak wyżej). Puste pole na fakturze nie usuwa numeru z działu - numer usuwa się w danych działu.
